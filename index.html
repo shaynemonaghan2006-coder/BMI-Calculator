@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+
+<body class="w3-container w3-center">
+    <h1 class="w3-red w3-padding">BMI Calculator and Weight Loss</h1>
+    <div class="w3-row">
+        <div class="w3-half w3-left-align w3-container">
+            <h2 class="w3-red w3-center">Things to remember:</h2>
+            <ol>
+                <li>Your weight should be entered into the correct box in the correct format.</li>
+                <li>Your height should be entered into the correct box in the correct format.</li>
+                <li>The units of measurement can be changed for both weight and height.</li>
+                <li>Your BMI will be calculated based on your inputs when you press calculate button.</li>
+                <li>To add your inputted steps to a list, press the step calculator button.</li>
+                <li>You will be shown the amount of days it will take to reach an optimal weight when you press the step average button</li>
+                <li>Remember that these calculations aren't 100% accurate.</li>
+                <li>You can press reset at any time to start fresh.</li>
+
+            </ol>
+
+            <h2 class="w3-red w3-center">Who should not use this tool:</h2>
+            <p>People who:</p>
+            <ul>
+                <li>are pregnant</li>
+                <li>were diagnosed with or think they have an eating disorder</li>
+                <li>have a condition which affects your height</li>
+            </ul>
+            <br>
+            <div class="w3-center ">
+                <img src="images/BMI.jpg" width="100%">
+            </div>
+        </div>
+        <div class="w3-half w3-container">
+            <div class="">
+                <h2 class="w3-red">BMI</h2>
+                <label for="weight"><span id="labelWeight">Enter your weight (kg): </span></label>
+                <input type="number" id="weight" min="1" placeholder="kg">
+                <br>
+                <br>
+                <label for="height"><span id="labelHeight"> Enter your height (m): </span></label>
+                <span id="heightInput"><input type="number" id="height" min="1" placeholder="meters"></span>
+                <br>
+                <br>
+                <label for="age">Enter your age (years):</label>
+                <input type="number" id="age" min="1" placeholder="years">
+                <br>
+                <br>
+                <label for="lbs">Click for lbs</label>
+                <input type="checkbox" id="lbs" unchecked>
+                <label for="feetBox">Click for feet and inches</label>
+                <input type="checkbox" id="feetBox" unchecked onclick="convertToFeet()">
+            </div>
+            <p id="result"></p>
+            <div class="w3-section">
+                <button class="w3-button w3-blue" id="generateBMI" onclick="generateBMI()">Calculate BMI</button>
+            </div>
+            <div class="w3-section">
+                <h2 class="w3-red">Steps</h2>
+                <label for="steps">Enter your steps per day: </label>
+                <input type="number" id="steps" min="1" placeholder="steps">
+            </div>
+            <div class="w3-section">
+                <p id="averageSteps"></p>
+                <button class="w3-button w3-blue " id="step_button" onclick="addSteps()" disabled>Step
+                    Calculator</button>
+                <button class="w3-button w3-blue" id="avg_button" onclick="average_steps_walked()" disabled>Step
+                    Average</button>
+            </div>
+
+            <div class="">
+                <h2 class="w3-red">Results</h2>
+
+                <table class="w3-table w3-bordered">
+                    <tr>
+                        <th>Current BMI</th>
+                        <th>Current Weight</th>
+                        <th>Desired Weight</th>
+                        <th>Average Steps</th>
+                        <th>Days to burn weight</th>
+                    </tr>
+                    <tr>
+                        <td id="currentBMI">0</td>
+                        <td id="currentWeight">0</td>
+                        <td id="desiredWeight">0</td>
+                        <td id="avg_steps">0</td>
+                        <td id="days">0</td>
+                    </tr>
+                </table>
+                <div class="w3-section">
+                    <button class="w3-button w3-blue" onclick="resetData()">Reset Data</button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <script src="scripts/main.js"></script>
+</body>
+
+</html>
